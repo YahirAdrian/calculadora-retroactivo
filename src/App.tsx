@@ -1,120 +1,42 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
-
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="p-8 max-w-xl mx-auto space-y-6 font-sans">
+      <h1 className="text-2xl font-bold text-gray-900">Color Preview — Tailwind Classes</h1>
 
-      <div className="ticks"></div>
+      <h2 className="text-lg font-semibold">Primary (Blue)</h2>
+      <div className="flex gap-2 flex-wrap">
+        <div className="w-16 h-10 rounded bg-primary-50" />
+        <div className="w-16 h-10 rounded bg-primary-100" />
+        <div className="w-16 h-10 rounded bg-primary-200" />
+        <div className="w-16 h-10 rounded bg-primary-300" />
+        <div className="w-16 h-10 rounded bg-primary-400" />
+        <div className="w-16 h-10 rounded bg-primary-500" />
+        <div className="w-16 h-10 rounded bg-primary-600" />
+        <div className="w-16 h-10 rounded bg-primary-700" />
+        <div className="w-16 h-10 rounded bg-primary-800" />
+        <div className="w-16 h-10 rounded bg-primary-900" />
+      </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <h2 className="text-lg font-semibold">Accent (Orange)</h2>
+      <div className="flex gap-2 flex-wrap">
+        <div className="w-16 h-10 rounded bg-accent-50" />
+        <div className="w-16 h-10 rounded bg-accent-100" />
+        <div className="w-16 h-10 rounded bg-accent-200" />
+        <div className="w-16 h-10 rounded bg-accent-300" />
+        <div className="w-16 h-10 rounded bg-accent-400" />
+        <div className="w-16 h-10 rounded bg-accent-500" />
+        <div className="w-16 h-10 rounded bg-accent-600" />
+        <div className="w-16 h-10 rounded bg-accent-700" />
+      </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <h2 className="text-lg font-semibold">Sample Components</h2>
+      <div className="flex gap-3 flex-wrap">
+        <button className="px-4 py-2 bg-primary-600 text-white rounded-lg font-semibold">Primary</button>
+        <button className="px-4 py-2 border-2 border-primary-600 text-primary-600 rounded-lg font-semibold">Secondary</button>
+        <button className="px-4 py-2 bg-accent-500 text-white rounded-lg font-semibold">Accent</button>
+        <span className="px-4 py-2 bg-accent-50 text-accent-700 rounded-lg font-semibold">Badge</span>
+      </div>
+    </div>
   )
 }
 
