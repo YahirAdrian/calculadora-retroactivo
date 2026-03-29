@@ -15,14 +15,14 @@ Development plan based on the specifications in `CLAUDE.MD`.
 
 ## Phase 2: State Management & Calculation Engine
 
-- [ ] Create a calculation utility module (`src/utils/calculations.ts`) with pure functions:
+- [x] Create a calculation utility module (`src/utils/calculations.ts`) with pure functions:
   - `calcHoursWorked(fortnight_salary, hourly_salary)`
   - `calcAverageHours(hours_worked)`
   - `calcSalaryDifference(new_hourly_salary, hourly_salary)`
   - `calcRetroactiveHours(hours_worked, salary_difference)`
   - `calcRetroactiveOffHours(average_hours, salary_difference)`
   - `calcTotals(fortnights[])` — summatory & summary aggregations
-- [ ] Create a React context or top-level state (useState/useReducer) to hold:
+- [x] Create a React context or top-level state (useState/useReducer) to hold:
   - Array of fortnights (user can add/remove rows)
   - Config values (`hourly_salary`, `new_hourly_salary`)
 
