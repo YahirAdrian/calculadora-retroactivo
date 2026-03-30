@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { runValidators, type Validator } from '../utils/validation';
 import { sanitizeCurrencyInput } from '../utils/sanitize';
 
@@ -14,6 +14,14 @@ interface ValidatedInputProps {
 export function ValidatedInput({ value, onChange, validators = [], placeholder = '0.00', className = '', prefix }: ValidatedInputProps) {
   const [touched, setTouched] = useState(false);
   const [invalidInput, setInvalidInput] = useState(false);
+  const [displayValue, setDisplayValue] = useState(value ? String(value) : '');
+  const isFocused = useRef(false);
+
+  useEffect(() => {
+    if (!isFocused.current) {
+      setDisplayValue(value ? String(value) : '');
+    }
+  }, [value]);
 
   const error = invalidInput
     ? 'Ingresa un número válido'
@@ -25,6 +33,7 @@ export function ValidatedInput({ value, onChange, validators = [], placeholder =
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const raw = sanitizeCurrencyInput(e.target.value);
+    setDisplayValue(raw);
     if (raw !== '' && isNaN(parseFloat(raw))) {
       setInvalidInput(true);
       onChange(0);
@@ -34,13 +43,24 @@ export function ValidatedInput({ value, onChange, validators = [], placeholder =
     }
   }
 
+  function handleFocus() {
+    isFocused.current = true;
+  }
+
+  function handleBlur() {
+    isFocused.current = false;
+    setTouched(true);
+    setDisplayValue(value ? String(value) : '');
+  }
+
   const input = (
     <input
       type="text"
       inputMode="decimal"
-      value={value || ''}
+      value={displayValue}
       onChange={handleChange}
-      onBlur={() => setTouched(true)}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
       placeholder={placeholder}
       className={prefix
         ? 'w-full bg-transparent outline-none text-right [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'
