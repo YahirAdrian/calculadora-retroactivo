@@ -21,7 +21,10 @@ export function FortnightTable({ rows, summary, onAdd, onReset, onRemove, onUpda
   return (
     <section className="bg-white rounded-lg shadow p-6">
       <div className="flex items-center justify-between mb-4 sticky top-0 z-10 bg-white py-2 md:static">
-        <h2 className="text-lg font-semibold text-gray-900">Catorcenas</h2>
+        <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black" className="w-5 h-5 shrink-0"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+          Catorcenas
+        </h2>
         <div className="flex gap-2">
           <button
             onClick={onReset}
