@@ -2,6 +2,10 @@
 
 This project is a calculator of retroactive salary of workers by hourly salary and total earned in every fortnight. Users input their salary listed in their payroll sheet and their retroactive salary is calculated.
 
+## Application Details
+- Type: Single Page Application (SPA)
+- Language: Spanish (all UI labels, text, and placeholders)
+
 ## Tech Stack
 - React v19.2.14
 - TypeScript v~5.9.3

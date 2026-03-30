@@ -30,34 +30,35 @@ Development plan based on the specifications in `CLAUDE.MD`.
 
 ### 3a — Layout & Config
 
-- [ ] App shell: header with title, clean white & blue styling
-- [ ] Config section outside the table for `hourly_salary` and `new_hourly_salary` inputs
+- [x] App shell: header with title, clean white & blue styling
+- [x] Config section outside the table for `hourly_salary` and `new_hourly_salary` inputs
 
 ### 3b — Fortnight Table
 
-- [ ] Table component with columns matching the spreadsheet categories:
+- [x] Table component with columns matching the spreadsheet categories:
   - **Ingresos**: `fortnight_salary`, `off_salary` (editable inputs)
   - **Stats**: `hours_worked`, `average_hours` (computed, read-only)
   - **Retroactive**: `retroactive_hours`, `retroactive_off_hours` (computed)
-- [ ] Each row = one fortnight; `fortnight_number` auto-increments
-- [ ] "Add fortnight" button to append a new row
-- [ ] "Remove" action per row
+- [x] Each row = one fortnight; `fortnight_number` auto-increments
+- [x] "Agregar catorcena" button to append a new row
+- [x] "Remove" action per row
 
 ### 3c — Summary Section
 
-- [ ] Display summatory row: `total_retroactive_hours`, `total_retroactive_off_hours`
-- [ ] Display summary values: `salary_difference`, `total_hours`, `estimated_retroactive`
-- [ ] Highlight `estimated_retroactive` as the main result
+- [x] Display summatory row: `total_retroactive_hours`, `total_retroactive_off_hours`
+- [x] Display summary values: `salary_difference`, `total_hours`, `estimated_retroactive`
+- [x] Highlight `estimated_retroactive` as the main result
 
 ## Phase 4: Mobile Responsiveness
 
-- [ ] Make the table horizontally scrollable or convert to card layout on small screens
-- [ ] Ensure config and summary sections stack vertically on mobile
-- [ ] Touch-friendly input sizing
+- [x] Make the table horizontally scrollable or convert to card layout on small screens
+- [x] Ensure config and summary sections stack vertically on mobile
+- [x] Touch-friendly input sizing
 
 ## Phase 5: Polish & Edge Cases
 
 - [ ] Input validation (non-negative numbers, hourly_salary ≠ 0 to avoid division by zero)
 - [ ] Format numbers as currency where appropriate
+- [x] Fortnight table should always start with one row
 - [ ] Empty state when no fortnights are added yet
 - [ ] Persist data to localStorage so users don't lose progress on refresh

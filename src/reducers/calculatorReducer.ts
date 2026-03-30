@@ -13,7 +13,7 @@ export type CalculatorAction =
 
 export const initialCalculatorState: CalculatorState = {
   config: { hourly_salary: 0, new_hourly_salary: 0 },
-  fortnights: [],
+  fortnights: [{ fortnight_number: 1, fortnight_salary: 0, off_salary: 0 }],
 };
 
 export function calculatorReducer(state: CalculatorState, action: CalculatorAction): CalculatorState {
