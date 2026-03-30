@@ -1,24 +1,41 @@
 import type { FortnightInput, FortnightRow, Summary } from '../types';
+import { ValidatedInput } from './ValidatedInput';
+import { validateNonNegative } from '../utils/validation';
 
 interface FortnightTableProps {
   rows: FortnightRow[];
   summary: Summary;
   onAdd: () => void;
+  onReset: () => void;
   onRemove: (index: number) => void;
   onUpdate: (index: number, field: keyof Omit<FortnightInput, 'fortnight_number'>, value: number) => void;
 }
 
-export function FortnightTable({ rows, summary, onAdd, onRemove, onUpdate }: FortnightTableProps) {
+const salaryValidators = [validateNonNegative('Salario')];
+const offSalaryValidators = [validateNonNegative('Días de descanso')];
+
+const desktopInputClass = 'w-24 text-right rounded border px-2 py-1 text-sm focus:ring-1 outline-none';
+const mobileInputClass = 'w-full text-right rounded border px-3 py-2 text-base focus:ring-1 outline-none';
+
+export function FortnightTable({ rows, summary, onAdd, onReset, onRemove, onUpdate }: FortnightTableProps) {
   return (
     <section className="bg-white rounded-lg shadow p-6">
       <div className="flex items-center justify-between mb-4 sticky top-0 z-10 bg-white py-2 md:static">
         <h2 className="text-lg font-semibold text-gray-900">Catorcenas</h2>
-        <button
-          onClick={onAdd}
-          className="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-md hover:bg-primary-700"
-        >
-          Agregar catorcena
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={onReset}
+            className="px-4 py-2 bg-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-300 transition-colors"
+          >
+            Reiniciar
+          </button>
+          <button
+            onClick={onAdd}
+            className="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-md hover:bg-primary-700 transition-colors"
+          >
+            Agregar catorcena
+          </button>
+        </div>
       </div>
 
       {rows.length === 0 ? (
@@ -52,25 +69,21 @@ export function FortnightTable({ rows, summary, onAdd, onRemove, onUpdate }: For
                   <tr key={i} className="border-b border-gray-50 hover:bg-gray-50">
                     <td className="py-2 px-3 text-gray-500">{row.fortnight_number}</td>
                     <td className="py-2 px-3">
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={row.fortnight_salary || ''}
-                        onChange={(e) => onUpdate(i, 'fortnight_salary', parseFloat(e.target.value) || 0)}
-                        placeholder="0.00"
-                        className="w-24 text-right rounded border border-gray-300 px-2 py-1 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
+                      <ValidatedInput
+                        value={row.fortnight_salary}
+                        onChange={(v) => onUpdate(i, 'fortnight_salary', v)}
+                        validators={salaryValidators}
+                        className={desktopInputClass}
+                        prefix="$"
                       />
                     </td>
                     <td className="py-2 px-3">
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={row.off_salary || ''}
-                        onChange={(e) => onUpdate(i, 'off_salary', parseFloat(e.target.value) || 0)}
-                        placeholder="0.00"
-                        className="w-24 text-right rounded border border-gray-300 px-2 py-1 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
+                      <ValidatedInput
+                        value={row.off_salary}
+                        onChange={(v) => onUpdate(i, 'off_salary', v)}
+                        validators={offSalaryValidators}
+                        className={desktopInputClass}
+                        prefix="$"
                       />
                     </td>
                     <td className="py-2 px-3 text-right text-gray-700 bg-gray-100 rounded">{row.hours_worked.toFixed(2)}</td>
@@ -120,26 +133,22 @@ export function FortnightTable({ rows, summary, onAdd, onRemove, onUpdate }: For
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="text-xs text-gray-500">Salario</label>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={row.fortnight_salary || ''}
-                        onChange={(e) => onUpdate(i, 'fortnight_salary', parseFloat(e.target.value) || 0)}
-                        placeholder="0.00"
-                        className="w-full text-right rounded border border-gray-300 px-3 py-2 text-base focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
+                      <ValidatedInput
+                        value={row.fortnight_salary}
+                        onChange={(v) => onUpdate(i, 'fortnight_salary', v)}
+                        validators={salaryValidators}
+                        className={mobileInputClass}
+                        prefix="$"
                       />
                     </div>
                     <div>
                       <label className="text-xs text-gray-500">Días de descanso</label>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={row.off_salary || ''}
-                        onChange={(e) => onUpdate(i, 'off_salary', parseFloat(e.target.value) || 0)}
-                        placeholder="0.00"
-                        className="w-full text-right rounded border border-gray-300 px-3 py-2 text-base focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
+                      <ValidatedInput
+                        value={row.off_salary}
+                        onChange={(v) => onUpdate(i, 'off_salary', v)}
+                        validators={offSalaryValidators}
+                        className={mobileInputClass}
+                        prefix="$"
                       />
                     </div>
                   </div>

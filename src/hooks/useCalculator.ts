@@ -22,5 +22,6 @@ export function useCalculator() {
       dispatch({ type: 'UPDATE_FORTNIGHT', index, field, value }),
     updateConfig: (field: keyof Config, value: number) =>
       dispatch({ type: 'UPDATE_CONFIG', field, value }),
+    reset: () => dispatch({ type: 'RESET' }),
   };
 }

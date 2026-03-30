@@ -9,10 +9,11 @@ export type CalculatorAction =
   | { type: 'ADD_FORTNIGHT' }
   | { type: 'REMOVE_FORTNIGHT'; index: number }
   | { type: 'UPDATE_FORTNIGHT'; index: number; field: keyof Omit<FortnightInput, 'fortnight_number'>; value: number }
-  | { type: 'UPDATE_CONFIG'; field: keyof Config; value: number };
+  | { type: 'UPDATE_CONFIG'; field: keyof Config; value: number }
+  | { type: 'RESET' };
 
 export const initialCalculatorState: CalculatorState = {
-  config: { hourly_salary: 0, new_hourly_salary: 0 },
+  config: { hourly_salary: 46.50, new_hourly_salary: 51 },
   fortnights: [{ fortnight_number: 1, fortnight_salary: 0, off_salary: 0 }],
 };
 
@@ -45,6 +46,8 @@ export function calculatorReducer(state: CalculatorState, action: CalculatorActi
         ...state,
         config: { ...state.config, [action.field]: action.value },
       };
+    case 'RESET':
+      return initialCalculatorState;
     default:
       return state;
   }

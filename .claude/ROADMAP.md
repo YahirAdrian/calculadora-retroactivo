@@ -57,8 +57,9 @@ Development plan based on the specifications in `CLAUDE.MD`.
 
 ## Phase 5: Polish & Edge Cases
 
-- [ ] Input validation (non-negative numbers, hourly_salary ≠ 0 to avoid division by zero)
-- [ ] Format numbers as currency where appropriate
+- [x] Input validation (non-negative numbers, hourly_salary ≠ 0 to avoid division by zero)
+- [x] Format numbers as currency where appropriate
+- [x] Currency symbol ($) prefix inside config and ingresos inputs
 - [x] Fortnight table should always start with one row
-- [ ] Empty state when no fortnights are added yet
+- [x] Reset table button to clear all fortnights and restore initial state
 - [ ] Persist data to localStorage so users don't lose progress on refresh
