@@ -62,4 +62,4 @@ Development plan based on the specifications in `CLAUDE.MD`.
 - [x] Currency symbol ($) prefix inside config and ingresos inputs
 - [x] Fortnight table should always start with one row
 - [x] Reset table button to clear all fortnights and restore initial state
-- [ ] Persist data to localStorage so users don't lose progress on refresh
+- [x] Persist data to localStorage so users don't lose progress on refresh

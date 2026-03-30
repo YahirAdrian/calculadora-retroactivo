@@ -1,10 +1,15 @@
-import { useReducer, useMemo } from 'react';
+import { useReducer, useMemo, useEffect } from 'react';
 import type { Config, FortnightInput } from '../types';
 import { calcSummary } from '../utils/calculations';
 import { calculatorReducer, initialCalculatorState } from '../reducers/calculatorReducer';
+import { saveState, loadState, clearState } from '../utils/storage';
 
 export function useCalculator() {
-  const [state, dispatch] = useReducer(calculatorReducer, initialCalculatorState);
+  const [state, dispatch] = useReducer(calculatorReducer, initialCalculatorState, () => loadState() ?? initialCalculatorState);
+
+  useEffect(() => {
+    saveState(state);
+  }, [state]);
 
   const { rows, summary } = useMemo(
     () => calcSummary(state.fortnights, state.config),
@@ -22,6 +27,9 @@ export function useCalculator() {
       dispatch({ type: 'UPDATE_FORTNIGHT', index, field, value }),
     updateConfig: (field: keyof Config, value: number) =>
       dispatch({ type: 'UPDATE_CONFIG', field, value }),
-    reset: () => dispatch({ type: 'RESET' }),
+    reset: () => {
+      clearState();
+      dispatch({ type: 'RESET' });
+    },
   };
 }
