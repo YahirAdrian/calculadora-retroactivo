@@ -18,9 +18,9 @@ export function SummaryCard({ summary }: SummaryCardProps) {
           <p className="text-xs text-gray-500 mb-1">Total de horas</p>
           <p className="text-lg font-semibold text-gray-900">{summary.total_hours.toFixed(2)}</p>
         </div>
-        <div className="bg-accent-50 rounded-md p-4 border border-accent-200">
-          <p className="text-xs text-accent-600 mb-1">Sueldo retroactivo estimado</p>
-          <p className="text-2xl font-bold text-accent-700">${summary.estimated_retroactive.toFixed(2)}</p>
+        <div className="bg-yellow-200 rounded-md p-4 border border-yellow-300">
+          <p className="text-xs text-yellow-700 mb-1">Sueldo retroactivo estimado</p>
+          <p className="text-2xl font-bold text-yellow-900">${summary.estimated_retroactive.toFixed(2)}</p>
         </div>
       </div>
     </section>

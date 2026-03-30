@@ -1,43 +1,49 @@
-# Session Handoff — 2026-03-28
+# Session Handoff — 2026-03-30
 
 ## What was done
 
-### Phase 1 (committed) — Project Cleanup & Foundation
-- Removed Vite boilerplate, set up Tailwind with blue/orange color scheme
-- Defined TypeScript types: `Fortnight`, `Config`, computed types
+### Previous sessions (committed)
+- Phase 1: Project cleanup & foundation (Tailwind, TypeScript types)
+- Phase 2: State management & calculation engine (reducer, hooks, utils)
 
-### Phase 2 (committed) — State Management & Calculation Engine
-- Created `src/utils/calculations.ts` with pure calculation functions
-- Created `useCalculator` hook managing fortnight rows + config state
+### Previous session (uncommitted)
+- Phase 3a–3b: App shell, config section, FortnightTable component
+- Phase 3c: SummaryCard component with totals
+- Phase 4: Mobile card layout, sticky header, touch-friendly inputs
 
-### Phase 3a–3b (uncommitted) — UI Components
-- App shell: header "Calculadora de Retroactivo", white & blue styling
-- Config section with `hourly_salary` and `new_hourly_salary` inputs
-- `FortnightTable` component (`src/components/FortnightTable.tsx`):
-  - Editable columns: `fortnight_salary`, `off_salary`
-  - Computed columns: `hours_worked`, `average_hours`, `retroactive_hours`, `retroactive_off_hours`
-  - Auto-incrementing `fortnight_number`, add/remove row actions
-- Added Roboto font, set `lang="es"`, added Application Details to CLAUDE.md
+### This session (uncommitted)
 
-### Phase 3c (uncommitted) — Summary Section
-- Added `<tfoot>` totals row in FortnightTable with yellow background on values
-- Created `SummaryCard` component (`src/components/SummaryCard.tsx`):
-  - Displays: salary difference, total hours, estimated retroactive
-  - Estimated retroactive highlighted with orange accent styling
+#### Modularization
+- Extracted config section from `App.tsx` into `ConfigSection` component (`src/components/ConfigSection.tsx`)
 
-### Phase 4a (uncommitted) — Mobile Card Layout
-- Table headers styled with colored backgrounds (green/blue/yellow) matching spreadsheet
-- Remove button restyled: red squircle with white text, hover effect
-- Computed cells styled with `bg-gray-100` to look like disabled inputs
-- Increased cell padding (`px-3`)
-- Mobile card layout for FortnightTable (below `md:` breakpoint):
-  - Each fortnight as a card with color-coded left borders
-  - Full-width inputs, labeled read-only computed values
-  - Totals card at the bottom
-- Sticky header on mobile for "Catorcenas" title + "Agregar catorcena" button
+#### Phase 5: Polish & Edge Cases
+- **Input validation**: Created modular validation system
+  - `src/utils/validation.ts` — pure validator functions (`validateNonNegative`, `validateNonZero`, `runValidators`)
+  - `src/components/ValidatedInput.tsx` — reusable input component with error display on blur, invalid input detection (letters), and optional `$` currency prefix
+  - Applied to config inputs (hourly_salary validates non-zero) and all fortnight ingresos inputs
+- **Currency symbol**: Added `$` prefix inside all config and ingresos inputs via wrapper div pattern
+- **Reset button**: Added "Reiniciar" button next to "Agregar catorcena" that clears all state back to defaults
+  - Added `RESET` action to reducer, `clearState` to storage utils
+- **localStorage persistence**: State auto-saves on every change and restores on page load
+  - `src/utils/storage.ts` — `saveState`, `loadState`, `clearState` functions
+  - `useCalculator` hook hydrates from localStorage on init, syncs on every state change
+- **Default config values**: Set hourly_salary to 46.50 and new_hourly_salary to 51
 
-## What's next (per ROADMAP)
+#### UI tweaks
+- Changed "Sueldo retroactivo estimado" card to highlight yellow background
 
-1. **Phase 4b** — Ensure config and summary sections stack vertically on mobile
-2. **Phase 4c** — Touch-friendly input sizing
-3. **Phase 5 — Polish**: input validation, currency formatting, empty state, localStorage
+## Current state
+- All Phase 5 tasks complete — ROADMAP fully done
+- All changes uncommitted
+
+## Files changed this session
+- `src/App.tsx` — extracted config section, wired reset
+- `src/components/ConfigSection.tsx` — new component
+- `src/components/ValidatedInput.tsx` — new component
+- `src/components/FortnightTable.tsx` — uses ValidatedInput, added reset button
+- `src/components/SummaryCard.tsx` — yellow highlight on estimated retroactive
+- `src/hooks/useCalculator.ts` — localStorage hydration/sync, reset action
+- `src/reducers/calculatorReducer.ts` — RESET action, default config values
+- `src/utils/validation.ts` — new module
+- `src/utils/storage.ts` — new module
+- `.claude/ROADMAP.md` — all tasks marked complete
