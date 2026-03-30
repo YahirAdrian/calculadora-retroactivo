@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { runValidators, type Validator } from '../utils/validation';
+import { sanitizeCurrencyInput } from '../utils/sanitize';
 
 interface ValidatedInputProps {
   value: number;
@@ -23,7 +24,7 @@ export function ValidatedInput({ value, onChange, validators = [], placeholder =
     : 'border-gray-300 focus-within:border-primary-500 focus-within:ring-primary-500';
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const raw = e.target.value;
+    const raw = sanitizeCurrencyInput(e.target.value);
     if (raw !== '' && isNaN(parseFloat(raw))) {
       setInvalidInput(true);
       onChange(0);
@@ -35,9 +36,8 @@ export function ValidatedInput({ value, onChange, validators = [], placeholder =
 
   const input = (
     <input
-      type="number"
-      min="0"
-      step="0.01"
+      type="text"
+      inputMode="decimal"
       value={value || ''}
       onChange={handleChange}
       onBlur={() => setTouched(true)}
